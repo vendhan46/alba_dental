@@ -1,0 +1,129 @@
+.footer {
+  padding: 0 0 clamp(16px, 2vw, 24px);
+}
+
+.footer__card {
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px) 20px;
+  border-radius: clamp(28px, 3vw, 48px);
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.footer__brand {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.footer__brand .logo {
+  color: var(--teal-bright);
+}
+
+.footer__brand p {
+  max-width: 34ch;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer__col h2 {
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--teal-bright);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 2px;
+}
+
+.footer__col a {
+  display: inline-block;
+  padding-block: 6px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.25s var(--ease);
+}
+
+.footer__col a:hover {
+  color: var(--white);
+}
+
+.footer__muted {
+  padding-block: 6px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer__word {
+  margin: clamp(32px, 5vw, 64px) 0 -0.12em;
+  font-size: clamp(5rem, 22vw, 20rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.footer__word em {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--teal-bright);
+}
+
+.footer__bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer__top-link:hover {
+  color: var(--white);
+}
+
+@media (max-width: 960px) {
+  .footer__top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__top > .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* leave room for the sticky mobile bar */
+  .footer {
+    padding-bottom: 96px;
+  }
+}

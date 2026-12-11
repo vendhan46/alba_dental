@@ -1,0 +1,162 @@
+.dentists__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dentist {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 10px;
+  border-radius: var(--r-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.dentist:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.dentist__photo {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  border-radius: calc(var(--r-xl) - 8px);
+  overflow: hidden;
+}
+
+.dentist__photo .media {
+  height: 100%;
+  background: var(--sky);
+}
+
+.dentist:hover .dentist__photo img {
+  transform: scale(1.04);
+}
+
+.dentist__years {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.dentist__years strong {
+  color: var(--ink);
+}
+
+.dentist__body {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px 10px 14px;
+}
+
+.dentist__role {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--teal);
+}
+
+.dentist__name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dentist__quals {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.dentist__focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.dentist__focus li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--porcelain);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.dentist__langs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.dentist__langs svg {
+  flex: none;
+  color: var(--teal);
+}
+
+.dentist__days {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.dentist__days span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #a7b2b3;
+  background: var(--porcelain);
+}
+
+.dentist__days span.is-on {
+  background: var(--mint);
+  color: var(--teal-deep);
+}
+
+.dentist__book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 999px;
+  background: var(--porcelain);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.dentist__book:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+@media (max-width: 1100px) {
+  .dentists__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dentists__grid {
+    grid-template-columns: 1fr;
+  }
+}
